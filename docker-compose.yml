@@ -1,0 +1,14 @@
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: judaav
+      POSTGRES_USER: judaav
+      POSTGRES_PASSWORD: judaav_dev_only
+    ports:
+      - "5432:5432"
+    volumes:
+      - judaav_pg:/var/lib/postgresql/data
+volumes:
+  judaav_pg:
